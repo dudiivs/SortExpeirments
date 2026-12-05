@@ -4,11 +4,21 @@
 #pragma once
 using namespace std;
 
-// void geraVetorAleatorio(vector<int>&, int);
-// void geraVetorCrescente(vector<int>&, int);
-// void inverteVetor(vector<int>&);
-// void geraVetorQuaseOrdenado(vector<int>&, int);
-// void geraVetorRepetido(vector<int>&, int);
+bool estaOrdenado(vector<int> vetor){
+    for(int i = 0; i < vetor.size() - 2; i++){
+        if(vetor.at(i) > vetor.at(i+1))
+            return false;
+    }
+    return true;
+}
+
+bool checaValor(vector<int> vetor, int X){
+    for(int i = 0; i < vetor.size(); i++){
+        if(vetor.at(i) == X)
+            return false;
+    }
+    return true;
+}
 
 void geraVetorAleatorio(vector<int> &vetor, int N){
     /* O random_device vai gerar um número aleatório com base em informações da máquina que está sendo executada, 
@@ -17,9 +27,14 @@ void geraVetorAleatorio(vector<int> &vetor, int N){
     sequência por ((valor máximo - valor mínimo) + 1). O valor é estático para prezar o desempenho do algoritmo.*/
     static mt19937 gen(random_device{}()); 
     uniform_int_distribution<int> dist(1, N);
-
+    
     for(int i = 0; i < N; i++){
-        vetor.push_back(dist(gen));
+        int valor;
+        do{
+            valor = dist(gen);
+        }while(!checaValor(vetor, valor));
+
+        vetor.push_back(valor);
     }
 }
 
