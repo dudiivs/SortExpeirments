@@ -61,15 +61,18 @@ void insertionSort(vector<int>& vetor)
         k = vetor.at(i);  
         j = i - 1;  
 
-        //É preciso incrementar o contador duas vezes porque assim contabiliza mesmo quando ele não satisfazer a condição do while
-        contComparacoes++;
-        while (j >= 0 && vetor.at(j) > k) 
-        {  
-            vetor.at(j + 1) = vetor.at(j);  
-            j = j - 1;  
-            contComparacoes++;
-            contTrocas++;
-        }  
+        while (j >= 0)
+        {
+            contComparacoes++;       
+            if (vetor.at(j) > k)
+            {
+                vetor.at(j + 1) = vetor.at(j);
+                contTrocas++;
+                j--;
+            }
+            else
+                break;
+        }
         vetor.at(j + 1) = k;  
     }  
 }  
