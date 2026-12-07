@@ -67,6 +67,7 @@ void selectionSort(vector<int>& v) {
             }
         }
 
+        //Não considero esse if que checa o menor valor como comparação entre chaves, por isso ele não incrementa o contador
         if (menor != i) {
             swap(v[i], v[menor]);
             contTrocas++;
