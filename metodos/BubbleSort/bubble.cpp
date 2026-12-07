@@ -11,7 +11,7 @@ using namespace std::chrono;
 
 void bubbleSort(vector<int> &);
 void exibeVetor(vector<int>);
-void geraRelatorio(vector<int>, int, double);
+void geraRelatorio(vector<int>, int, int, double);
 void atualizaContador();
 int retornaContador();
 
@@ -19,34 +19,38 @@ int contComparacoes = 0, contTrocas = 0;
 
 int main()
 {
-    vector<int> vetor;
-    int N;
+    vector<int> N = {100, 1000, 5000, 10000};
+    int contRelatorio = retornaContador();
 
-    cout << "Digite o valor de N: ";
-    cin >> N;
+    for(int i = 0; i < N.size(); i++){
+        vector<int> vetor;
 
-    geraVetorAleatorio(vetor, N);
-    // geraVetorCrescente(vetor, N);
-    // inverteVetor(vetor);
-    // geraVetorQuaseOrdenado(vetor, N);
-    // geraVetorRepetido(vetor, N);
-
-    auto inicio = steady_clock::now();
-
-    bubbleSort(vetor);
-
-    auto fim = steady_clock::now();
+        geraVetorAleatorio(vetor, N.at(i));
+        // geraVetorCrescente(vetor, N.at(i));
+        // inverteVetor(vetor);
+        // geraVetorQuaseOrdenado(vetor, N.at(i));
+        // geraVetorRepetido(vetor, N.at(i));
     
-    duration<double> tempo = fim - inicio;
-
-    geraRelatorio(vetor, N, tempo.count());
-
-    if (estaOrdenado(vetor))
-        cout <<"Vetor ordenado!" << endl;
-    else
-        cout <<"Vetor não-ordenado!" << endl;
-    
-    // exibeVetor(vetor);
+        auto inicio = steady_clock::now();
+        
+        bubbleSort(vetor);
+        
+        auto fim = steady_clock::now();
+        
+        duration<double> tempo = fim - inicio;
+        
+        geraRelatorio(vetor, N.at(i), contRelatorio, tempo.count());
+        
+        if (estaOrdenado(vetor))
+            cout <<"Vetor ordenado!" << endl;
+        else{
+            cout <<"Vetor não-ordenado!" << endl;
+            exibeVetor(vetor);
+        }
+        
+        // exibeVetor(vetor);
+    }
+    atualizaContador();
 }
 
 void bubbleSort(vector<int> &v)
@@ -109,23 +113,24 @@ void atualizaContador(){
     contador.close();
 }
 
-void geraRelatorio(vector<int> vetor, int N, double tempo){
-    ofstream arquivo("relatorios/relatorio" + to_string(retornaContador()) + ".txt");
+void geraRelatorio(vector<int> vetor, int N, int contRelatorio, double tempo){
+    ofstream arquivo("relatorios/relatorio" + to_string(contRelatorio) + ".txt", ios::app);
 
     if(!arquivo.is_open())
         cout<<"Erro ao abrir o arquivo"<<endl;
     else{
+        arquivo << "N: " << N << endl;
+
         if (estaOrdenado(vetor))
             arquivo <<"Vetor ordenado!" << endl;
         else
             arquivo <<"Vetor não-ordenado!" << endl;
         
-        arquivo << "N: " << N << endl;
         arquivo << "Quantidade de comparações: " << contComparacoes << endl;
         arquivo << "Quantidade de trocas: " << contTrocas << endl;
         arquivo << "Tempo: " << fixed << setprecision(2) << tempo << " segundos"<< endl;
+        arquivo << "-------------------------------------"<<endl;
         
         arquivo.close();
-        atualizaContador();
     }
 }
