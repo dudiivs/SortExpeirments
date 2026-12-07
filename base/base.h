@@ -20,12 +20,17 @@ bool checaValor(vector<int> vetor, int X){
     return true;
 }
 
-void geraVetorAleatorio(vector<int> &vetor, int N){
+void geraVetorAleatorio(vector<int> &vetor, int N, int seed){
     /* O random_device vai gerar um número aleatório com base em informações da máquina que está sendo executada, 
     que por sua vez será utilizado como seed para o algoritmo Mersenne Twister gerar uma sequencia de números aleatórios
     entre 0 e ≃ 4 4.2 bilhões. O distribuidor na linha seguinte utiliza o resto de uma divisão do número seguinte dessa 
-    sequência por ((valor máximo - valor mínimo) + 1). O valor é estático para prezar o desempenho do algoritmo.*/
-    static mt19937 gen(random_device{}()); 
+    sequência por ((valor máximo - valor mínimo) + 1). */
+   
+    /*O valor estático era para prezar o desempenho do algoritmo, mas tirei pra poder garantir que vou
+    utilizar os mesmos valores na análise de desempenho dos algoritmos de ordenação.
+    static mt19937 gen(random_device{}()); */
+    
+    mt19937 gen(seed);
     uniform_int_distribution<int> dist(1, N);
     
     for(int i = 0; i < N; i++){
@@ -53,12 +58,12 @@ void inverteVetor(vector<int> &vetor){
     }
 }
 
-void geraVetorQuaseOrdenado(vector<int> &vetor, int N){
+void geraVetorQuaseOrdenado(vector<int> &vetor, int N, int seed){
     geraVetorCrescente(vetor, N);
 
     int quantidadeTrocas = N/10; //Aproximadamente 20% do vetor estará desordenado (10 trocas = 20 posições afetadas)
 
-    static mt19937 gen(random_device{}()); 
+    mt19937 gen(seed); 
     uniform_int_distribution<int> dist(0, N-1);
 
 
@@ -67,8 +72,8 @@ void geraVetorQuaseOrdenado(vector<int> &vetor, int N){
     }
 }
 
-void geraVetorRepetido(vector<int>&vetor, int N){
-    static mt19937 gen(random_device{}()); 
+void geraVetorRepetido(vector<int>&vetor, int N, int seed){
+    mt19937 gen(seed); 
     uniform_int_distribution<int> dist(1, N/5);//Dividir o valor de N por 5 diminui a faixa de números possíveis de serem sorteados em 80%
 
     for(int i = 0; i < N; i++){

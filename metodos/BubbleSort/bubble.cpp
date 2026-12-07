@@ -15,7 +15,7 @@ void geraRelatorio(vector<int>, int, int, double);
 void atualizaContador();
 int retornaContador();
 
-int contComparacoes = 0, contTrocas = 0;
+int contComparacoes = 0, contTrocas = 0, seed = 13;
 
 int main()
 {
@@ -25,11 +25,11 @@ int main()
     for(int i = 0; i < N.size(); i++){
         vector<int> vetor;
 
-        geraVetorAleatorio(vetor, N.at(i));
+        geraVetorAleatorio(vetor, N.at(i), seed);
         // geraVetorCrescente(vetor, N.at(i));
         // inverteVetor(vetor);
-        // geraVetorQuaseOrdenado(vetor, N.at(i));
-        // geraVetorRepetido(vetor, N.at(i));
+        // geraVetorQuaseOrdenado(vetor, N.at(i), seed);
+        // geraVetorRepetido(vetor, N.at(i), seed);
     
         auto inicio = steady_clock::now();
         
