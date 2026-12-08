@@ -30,10 +30,10 @@ int main(){
 
         geraVetorAleatorio(vetor, N.at(i), seed);
         // geraVetorCrescente(vetor, N.at(i));
-        // inverteVetor(vetor);
+        // inverteVetor(vetor, N.at(i));
         // geraVetorQuaseOrdenado(vetor, N.at(i), seed);
         // geraVetorRepetido(vetor, N.at(i), seed);
-        cout<<N.at(i)<<endl;
+
         auto inicio = steady_clock::now();
         
         mergeSort(vetor, 0, vetor.size()-1);
@@ -142,10 +142,10 @@ void geraRelatorio(vector<int> vetor, int N, int contRelatorio, double tempo){
     else{
         arquivo << "N: " << N << endl;
 
-        // if (estaOrdenado(vetor))
-        //     arquivo <<"Vetor ordenado!" << endl;
-        // else
-        //     arquivo <<"Vetor não-ordenado!" << endl;
+        if (estaOrdenado(vetor))
+            arquivo <<"Vetor ordenado!" << endl;
+        else
+            arquivo <<"Vetor não-ordenado!" << endl;
         
         arquivo << "Quantidade de comparações: " << contComparacoes << endl;
         arquivo << "Quantidade de trocas: " << contTrocas << endl;
