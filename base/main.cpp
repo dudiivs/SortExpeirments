@@ -26,7 +26,7 @@ int main(){
 
         geraVetorAleatorio(vetor, N.at(i), seed);
         // geraVetorCrescente(vetor, N.at(i));
-        // inverteVetor(vetor);
+        // inverteVetor(vetor, N.at(i));
         // geraVetorQuaseOrdenado(vetor, N.at(i), seed);
         // geraVetorRepetido(vetor, N.at(i), seed);
     

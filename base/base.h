@@ -1,6 +1,8 @@
 #include <iostream>
 #include <vector>
 #include <random>
+#include <numeric>
+#include <algorithm>
 #pragma once
 using namespace std;
 
@@ -49,8 +51,10 @@ void geraVetorCrescente(vector<int> &vetor, int N){
     }
 }
 
-void inverteVetor(vector<int> &vetor){
-    int contFinal = vetor.size() - 1; 
+void inverteVetor(vector<int> &vetor, int N){
+    int contFinal = N - 1; 
+
+    geraVetorCrescente(vetor, N);
 
     for(int i = 0; i < vetor.size()/2; i++){
         swap(vetor.at(i), vetor.at(contFinal));
