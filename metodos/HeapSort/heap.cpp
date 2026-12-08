@@ -177,9 +177,9 @@ void geraRelatorioGeral(vector<double> mediaTempo, vector<double> mediaTrocas, v
     else{
         for(int i = 0; i < N.size(); i ++){
             arquivo << "N: " << N.at(i) << endl;
-            arquivo << "Média de Tempo: " << fixed << setprecision(4) << mediaTempo.at(i) / (loops * 1.0) << endl;
-            arquivo << "Média de Trocas: " << fixed << setprecision(4) << mediaTrocas.at(i) / (loops * 1.0) << endl;
-            arquivo << "Média de Comparacoes: " << fixed << setprecision(4) << mediaComparacoes.at(i) / (loops * 1.0) << endl;
+            arquivo << "Média de Tempo: " << mediaTempo.at(i) / (loops * 1.0) << endl;
+            arquivo << "Média de Trocas: " << mediaTrocas.at(i) / (loops * 1.0) << endl;
+            arquivo << "Média de Comparacoes: " << mediaComparacoes.at(i) / (loops * 1.0) << endl;
 
             arquivo << "-------------------------------------" << endl;
         }
