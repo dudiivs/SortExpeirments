@@ -12,47 +12,58 @@ using namespace std::chrono;
 
 void exibeVetor(vector<int>);
 void geraRelatorio(vector<int>, int, int, double);
+void geraRelatorioGeral(vector<double>, vector<double>, vector<double>, vector<int>);
 void atualizaContador();
 int retornaContador();
 
 void shellSort(vector<int>& vetor);
 
-int contComparacoes = 0, contTrocas = 0, seed = 13;
+int contComparacoes = 0, contTrocas = 0, seed = 13, loops = 5;
 
 int main(){
     vector<int> N = {100, 1000, 5000, 10000};
-    int contRelatorio = retornaContador();
+    vector<double> mediaTempo (N.size(), 0.0);
+    vector<double> mediaTrocas (N.size(), 0.0);
+    vector<double> mediaComparacoes (N.size(), 0.0);
 
-    for(int i = 0; i < N.size(); i++){
-        vector<int> vetor;
+    for(int l = 0; l < loops; l++){
+        for(int i = 0; i < N.size(); i++){
+            vector<int> vetor;
 
-        geraVetorAleatorio(vetor, N.at(i), seed);
-        // geraVetorCrescente(vetor, N.at(i));
-        // inverteVetor(vetor);
-        // geraVetorQuaseOrdenado(vetor, N.at(i), seed);
-        // geraVetorRepetido(vetor, N.at(i), seed);
-    
-        auto inicio = steady_clock::now();
-        
-        shellSort(vetor);
-        
-        auto fim = steady_clock::now();
-        
-        duration<double, milli> tempo = fim - inicio;
-        
-        geraRelatorio(vetor, N.at(i), contRelatorio, tempo.count());
-        
-        if (estaOrdenado(vetor))
-            cout <<"Vetor ordenado!" << endl;
-        else{
-            cout <<"Vetor não-ordenado!" << endl;
-            exibeVetor(vetor);
+            geraVetorAleatorio(vetor, N.at(i), seed);
+            // geraVetorCrescente(vetor, N.at(i));
+            // inverteVetor(vetor, N.at(i));
+            // geraVetorQuaseOrdenado(vetor, N.at(i), seed);
+            // geraVetorRepetido(vetor, N.at(i), seed);
+
+            auto inicio = steady_clock::now();
+
+            shellSort(vetor);
+
+            auto fim = steady_clock::now();
+
+            duration<double, milli> tempo = fim - inicio;
+
+            mediaTempo.at(i) += tempo.count();
+            mediaTrocas.at(i) += (contTrocas * 1.0);
+            mediaComparacoes.at(i) += (contComparacoes * 1.0);
+
+            geraRelatorio(vetor, N.at(i), retornaContador(), tempo.count());
+
+            if (estaOrdenado(vetor))
+                cout <<"Vetor ordenado!" << endl;
+            else{
+                cout <<"Vetor não-ordenado!" << endl;
+                exibeVetor(vetor);
+            }
+
+            contTrocas = 0, contComparacoes = 0;
         }
 
-        contTrocas = 0, contComparacoes = 0;
-        
+        atualizaContador();
     }
-    atualizaContador();
+
+    geraRelatorioGeral(mediaTempo, mediaTrocas, mediaComparacoes, N);
 }
 
 void shellSort(vector<int>& v) {
@@ -138,6 +149,25 @@ void geraRelatorio(vector<int> vetor, int N, int contRelatorio, double tempo){
         arquivo << "Tempo: " << fixed << setprecision(4) << tempo << " ms"<< endl;
         arquivo << "-------------------------------------"<<endl;
         
+        arquivo.close();
+    }
+}
+
+void geraRelatorioGeral(vector<double> mediaTempo, vector<double> mediaTrocas, vector<double> mediaComparacoes, vector<int> N){
+    ofstream arquivo("relatorios/relatorioGeral" + to_string(retornaContador()) + ".txt");
+
+    if(!arquivo.is_open())
+        cout<<"Erro ao abrir o arquivo"<<endl;
+    else{
+        for(int i = 0; i < N.size(); i ++){
+            arquivo << "N: " << N.at(i) << endl;
+            arquivo << "Média de Tempo: " << mediaTempo.at(i) / (loops * 1.0) << endl;
+            arquivo << "Média de Trocas: " << mediaTrocas.at(i) / (loops * 1.0) << endl;
+            arquivo << "Média de Comparacoes: " << mediaComparacoes.at(i) / (loops * 1.0) << endl;
+
+            arquivo << "-------------------------------------" << endl;
+        }
+
         arquivo.close();
     }
 }
