@@ -37,9 +37,9 @@ void geraVetorAleatorio(vector<int> &vetor, int N, int seed){
     
     for(int i = 0; i < N; i++){
         int valor;
-        do{
-            valor = dist(gen);
-        }while(!checaValor(vetor, valor));
+        valor = dist(gen);
+        // do{
+        // }while(!checaValor(vetor, valor));
 
         vetor.push_back(valor);
     }
