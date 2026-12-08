@@ -133,7 +133,7 @@ void geraRelatorio(vector<int> vetor, int N, int contRelatorio, double tempo){
         
         arquivo << "Quantidade de comparações: " << contComparacoes << endl;
         arquivo << "Quantidade de trocas: " << contTrocas << endl;
-        arquivo << "Tempo: " << fixed << setprecision(2) << tempo << " ms"<< endl;
+        arquivo << "Tempo: " << fixed << setprecision(4) << tempo << " ms"<< endl;
         arquivo << "-------------------------------------"<<endl;
         
         arquivo.close();
