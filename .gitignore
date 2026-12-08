@@ -1,5 +1,9 @@
 metodos/BubbleSort/bubble
-
-
+metodos/SelectionSort/selection
+metodos/InsertionSort/insertion
+metodos/ShellSort/shell
+metodos/MergeSort/merge
+metodos/QuickSort/quick
+metodos/HeapSort/heap
 
 *.txt
