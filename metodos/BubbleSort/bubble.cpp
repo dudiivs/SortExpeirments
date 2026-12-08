@@ -49,6 +49,8 @@ int main()
         }
         
         // exibeVetor(vetor);
+        contTrocas = 0, contComparacoes = 0;
+
     }
     atualizaContador();
 }

@@ -48,6 +48,8 @@ int main(){
             cout <<"Vetor não-ordenado!" << endl;
             exibeVetor(vetor);
         }
+
+        contTrocas = 0, contComparacoes = 0;
         
     }
     atualizaContador();

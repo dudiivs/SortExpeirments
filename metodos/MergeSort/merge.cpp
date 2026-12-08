@@ -22,7 +22,7 @@ void merge(vector<int>&, int, int, int);
 int contComparacoes = 0, contTrocas = 0, seed = 13;
 
 int main(){
-    vector<int> N = {100, 1000, 5000, 10000};
+    vector<int> N = {100, 1000, 5000, 10000, 50000, 100000, 500000};
     int contRelatorio = retornaContador();
 
     for(int i = 0; i < N.size(); i++){
@@ -33,7 +33,7 @@ int main(){
         // inverteVetor(vetor);
         // geraVetorQuaseOrdenado(vetor, N.at(i), seed);
         // geraVetorRepetido(vetor, N.at(i), seed);
-    
+        cout<<N.at(i)<<endl;
         auto inicio = steady_clock::now();
         
         mergeSort(vetor, 0, vetor.size()-1);
@@ -44,12 +44,14 @@ int main(){
         
         geraRelatorio(vetor, N.at(i), contRelatorio, tempo.count());
         
-        if (estaOrdenado(vetor))
-            cout <<"Vetor ordenado!" << endl;
-        else{
-            cout <<"Vetor não-ordenado!" << endl;
-            exibeVetor(vetor);
-        }
+        // if (estaOrdenado(vetor))
+        //     cout <<"Vetor ordenado!" << endl;
+        // else{
+        //     cout <<"Vetor não-ordenado!" << endl;
+        //     exibeVetor(vetor);
+        // }
+
+        contTrocas = 0, contComparacoes = 0;
         
     }
     atualizaContador();
@@ -140,10 +142,10 @@ void geraRelatorio(vector<int> vetor, int N, int contRelatorio, double tempo){
     else{
         arquivo << "N: " << N << endl;
 
-        if (estaOrdenado(vetor))
-            arquivo <<"Vetor ordenado!" << endl;
-        else
-            arquivo <<"Vetor não-ordenado!" << endl;
+        // if (estaOrdenado(vetor))
+        //     arquivo <<"Vetor ordenado!" << endl;
+        // else
+        //     arquivo <<"Vetor não-ordenado!" << endl;
         
         arquivo << "Quantidade de comparações: " << contComparacoes << endl;
         arquivo << "Quantidade de trocas: " << contTrocas << endl;
